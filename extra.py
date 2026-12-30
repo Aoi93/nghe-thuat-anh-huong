@@ -107,4 +107,64 @@ DEFENSE = [
   ],
   "takeaways": ["Trực giác đáng được lắng nghe, đặc biệt khi nó cảnh báo.", "Người có ý đồ xấu thường dùng sự tử tế để mở đường.", "Lời từ chối của bạn không cần lý do để có hiệu lực."],
  },
+ {
+  "slug": "the-gaslight-effect", "title": "The Gaslight Effect", "en": "The Gaslight Effect: How to Spot and Survive the Hidden Manipulation Others Use to Control Your Life",
+  "author": "Robin Stern", "year": 2007, "color": "#d35400",
+  "tagline": "Gaslighting: khi ai đó khiến bạn nghi ngờ nhận thức và cảm xúc của chính mình.",
+  "intro": "Stern, một nhà tâm lý học, mô tả gaslighting là kiểu thao túng khiến nạn nhân tin rằng mình nhớ sai, cảm nhận sai hoặc quá nhạy cảm. Sách tập trung vào mối quan hệ giữa người gaslight và người bị gaslight, và cách lấy lại sự tự tin vào nhận thức của mình.",
+  "parts": [
+   ("Cơ chế", [
+     ("Người gaslight cần mình luôn đúng", "Họ cần bạn đồng ý với cách nhìn của họ, và bác bỏ nhận thức khác của bạn."),
+     ("Người bị gaslight muốn được công nhận", "Bạn đặt nặng ý kiến của người đó và muốn được họ chấp thuận, nên dễ chấp nhận cách giải thích của họ hơn niềm tin của mình."),
+     ("“Vũ điệu” gaslight", "Hai bên cùng duy trì vòng lặp: một bên áp đặt thực tại, bên kia nhượng bộ để giữ hòa khí hoặc giữ mối quan hệ."),
+   ]),
+   ("Ba giai đoạn của người bị gaslight", [
+     ("Giai đoạn 1: Không tin", "Bạn ngạc nhiên và không tin vào lời nói hoặc hành vi của họ, nhưng vẫn bỏ qua."),
+     ("Giai đoạn 2: Biện hộ", "Bạn tranh luận để chứng minh mình đúng và thấy mệt mỏi vì không được lắng nghe."),
+     ("Giai đoạn 3: Trầm cảm", "Bạn bắt đầu tin rằng mình sai, mất tự tin và cảm thấy kiệt sức."),
+   ]),
+   ("Ba kiểu người gaslight", [
+     ("Kẻ đe dọa", "Dùng sự gay gắt, hống hách để áp đảo."),
+     ("Kẻ quyến rũ", "Dùng sự quyến rũ và khen ngợi để bạn muốn làm vừa lòng họ."),
+     ("Kẻ “người tốt”", "Tỏ ra tử tế, tận tâm nhưng luôn khiến bạn thấy mình sai và họ biết rõ điều tốt nhất cho bạn."),
+   ]),
+   ("Cách phòng tránh và phục hồi", [
+     ("Nhận ra các câu nói điển hình", "Ví dụ “Em nhạy cảm quá”, “Anh có nói thế đâu”, “Em tưởng tượng thôi”. Nếu bạn thường xuyên nghe những câu này và thấy hoang mang, hãy lưu ý."),
+     ("Ghi lại sự việc", "Viết nhật ký các sự kiện và cảm nhận để giữ lại bằng chứng cho chính mình."),
+     ("Giảm nhu cầu được họ chấp thuận", "Tập tin vào nhận thức của mình và tìm sự công nhận từ nhiều nguồn khác nhau."),
+     ("Tìm người đáng tin để kiểm chứng", "Nói chuyện với bạn bè, người thân hoặc chuyên gia trị liệu."),
+     ("Quyết định về mối quan hệ", "Bạn có thể đặt ranh giới rõ ràng, hoặc nếu không thay đổi được, cân nhắc khoảng cách hoặc chấm dứt."),
+   ]),
+  ],
+  "takeaways": ["Nghi ngờ bản thân kéo dài sau những cuộc nói chuyện nhất định là tín hiệu cảnh báo.", "Ghi chép giúp giữ nhận thức của bạn không bị bóp méo.", "Giảm nhu cầu được người đó chấp thuận là bước then chốt để thoát ra."],
+ },
+ {
+  "slug": "games-people-play", "title": "Games People Play", "en": "Games People Play: The Psychology of Human Relationships",
+  "author": "Eric Berne", "year": 1964, "color": "#2980b9",
+  "tagline": "Những “trò chơi” giao tiếp lặp đi lặp lại có kết cục dự đoán được, và cách thoát ra.",
+  "intro": "Berne, người sáng lập Phân tích giao dịch (Transactional Analysis), cho rằng nhiều cuộc trò chuyện có kịch bản ngầm. Hai bên lặp lại những mô thức có phần thưởng tâm lý ẩn, thường kết thúc bằng cảm giác khó chịu. Hiểu các mô thức này giúp bạn ngừng bị cuốn vào.",
+  "parts": [
+   ("Khái niệm nền tảng", [
+     ("Ba trạng thái bản ngã", "Cha mẹ (quy tắc, phán xét, quan tâm), Người lớn (lý trí, thực tế), Trẻ em (cảm xúc, bốc đồng, sáng tạo). Mỗi người chuyển qua lại giữa ba trạng thái này."),
+     ("Giao dịch", "Mỗi lời nói là một giao dịch từ trạng thái này đến trạng thái kia của người đối diện. Giao dịch bổ trợ thì cuộc trò chuyện trôi chảy, giao dịch chéo thì gây xung đột."),
+     ("Giao dịch ngầm", "Lời nói bề ngoài khác với thông điệp thật bên dưới. Trò chơi nằm ở tầng ngầm này."),
+     ("Trò chơi là gì", "Chuỗi giao dịch ngầm lặp lại, có “cú chốt” bất ngờ và phần thưởng tâm lý, ví dụ được thương hại hay được đổ lỗi, mà người chơi thường không nhận ra."),
+   ]),
+   ("Một số trò chơi thường gặp", [
+     ("“Sao bạn không... – Vâng, nhưng...”", "Một người xin lời khuyên rồi bác bỏ mọi gợi ý. Điều họ thật sự tìm kiếm là chứng minh không ai giúp được."),
+     ("“Nếu không có anh/chị thì...”", "Đổ lỗi cho người khác về việc mình không làm được điều mình muốn."),
+     ("“Giờ thì tôi tóm được anh rồi”", "Chờ người kia mắc lỗi để có cớ nổi giận hoặc trừng phạt."),
+     ("“Đá tôi đi”", "Người chơi tự đẩy mình vào tình huống để bị từ chối hoặc chê trách."),
+     ("“Nhìn xem tôi đã cố gắng thế nào”", "Dùng nỗ lực không thành để được thông cảm, tránh bị đánh giá về kết quả."),
+     ("“Để hai người đó đấu nhau”", "Kích động hai người xung đột để mình đứng ngoài hưởng lợi."),
+   ]),
+   ("Cách thoát khỏi trò chơi", [
+     ("Nhận ra mô thức", "Khi thấy cùng một kịch bản và cảm giác khó chịu lặp đi lặp lại với một người, có thể bạn đang trong một trò chơi."),
+     ("Trả lời từ trạng thái Người lớn", "Đáp bằng thông tin và lý trí, không đáp bằng chỉ trích hay cầu xin."),
+     ("Không đưa ra phản ứng mà trò chơi mong đợi", "Trò chơi cần cả hai bên đóng vai. Khi bạn đổi vai, chuỗi dừng lại."),
+     ("Tìm kiếm sự gần gũi chân thật", "Berne cho rằng trò chơi thường thay thế cho sự thân mật thực sự. Giao tiếp thẳng thắn, cởi mở là lựa chọn thay thế."),
+   ]),
+  ],
+  "takeaways": ["Nhiều xung đột lặp lại là kịch bản, không phải chuyện ngẫu nhiên.", "Bạn có thể phá một trò chơi bằng cách không đóng vai được giao.", "Phản hồi từ trạng thái Người lớn giữ cuộc trò chuyện về hiện thực."],
+ },
 ]

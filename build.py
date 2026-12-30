@@ -358,8 +358,8 @@ def build():
     body = f"""<main>
 <div class="meta">Chương {len(BOOKS)+1}</div>
 <h1 class="title">Tổng hợp xuyên suốt</h1>
-<p class="lead">Chín cuốn sách chia hai nhóm: năm cuốn dạy cách tạo ảnh hưởng, bốn cuốn dạy cách nhận ra khi bạn bị thao túng.</p>
-<h2 class="part">Chín cuốn sách, chín góc nhìn</h2>
+<p class="lead">Mười một cuốn sách chia hai nhóm: năm cuốn dạy cách tạo ảnh hưởng, sáu cuốn dạy cách nhận ra khi bạn bị thao túng.</p>
+<h2 class="part">Mười một cuốn sách, mười một góc nhìn</h2>
 <ul>{cmp_rows}</ul>
 <h2 class="part">Các chủ đề chung</h2>
 {th}
@@ -369,7 +369,7 @@ def build():
 {dk}
 <h2 class="part">Áp dụng ngay</h2>
 <div class="take"><ul>{ac}</ul></div>
-<div class="pager"><a href="the-gift-of-fear.html">← The Gift of Fear</a><a href="index.html">Về trang chủ</a></div>
+<div class="pager"><a href="{BOOKS[-1]["slug"]}.html">← {e(BOOKS[-1]["title"])}</a><a href="index.html">Về trang chủ</a></div>
 </main>"""
     (OUT / "tong-hop.html").write_text(page(f"Tổng hợp | {SITE}", body, color="#555"), encoding="utf-8")
 
