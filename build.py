@@ -214,6 +214,7 @@ BOOKS = [
 ]
 
 from extra import DEFENSE
+from stories import STORIES
 N_INFL = len(BOOKS)
 BOOKS = BOOKS + DEFENSE
 
@@ -227,6 +228,8 @@ THEMES = [
 ]
 
 CSS = """
+.story{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:8px;padding:14px 18px;margin:16px 0}
+.story h3{margin:0 0 6px;font-size:1.05rem}.story p{margin:6px 0}.story .les{color:var(--muted)}
 :root{--bg:#faf8f5;--fg:#222;--muted:#666;--card:#fff;--line:#e8e2d9;--accent:#e07a5f}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;font-size:17px}
@@ -278,11 +281,17 @@ def page(title, body, root="", color="#e07a5f", desc=""):
 <body style="--c:{color}">
 <header class="site"><div class="in">
 <a class="brand" href="{root}index.html">📚 {SITE}</a>
-<nav><a href="{root}index.html#sach">Sách</a><a href="{root}tong-hop.html">Tổng hợp</a></nav>
+<nav><a href="{root}index.html#sach">Sách</a><a href="{root}cau-chuyen.html">Ví dụ</a><a href="{root}tong-hop.html">Tổng hợp</a></nav>
 </div></header>
 {body}
 <footer>Bản tóm tắt và diễn giải bằng lời riêng, nhằm mục đích học tập. Hãy đọc sách gốc để hiểu đầy đủ.</footer>
 </body></html>"""
+
+def story_html(items):
+    out = ""
+    for t, sit, ap, les in items:
+        out += f'<div class="story"><h3>{e(t)}</h3><p><strong>Tình huống.</strong> {e(sit)}</p><p><strong>Áp dụng.</strong> {e(ap)}</p><p class="les"><strong>Bài học.</strong> {e(les)}</p></div>\n'
+    return out
 
 def build():
     (OUT / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
@@ -300,8 +309,8 @@ def build():
 <div class="grid" id="sach">{c1}</div>
 <h2 class="sec">Thao túng tâm lý và cách phòng tránh</h2>
 <div class="grid">{c2}</div>
-<h2 class="sec">Tổng kết</h2>
-<div class="grid"><a class="card" style="--c:#555" href="tong-hop.html"><div class="n">Chương {last}</div><h2>Tổng hợp xuyên suốt</h2><div class="a">So sánh và rút ra điểm chung</div><p>Các chủ đề lặp lại giữa năm cuốn sách và cách áp dụng vào đời sống.</p></a>
+<h2 class="sec">Tổng kết và ứng dụng</h2>
+<div class="grid"><a class="card" style="--c:#2e7d32" href="cau-chuyen.html"><div class="n">Ví dụ</div><h2>Câu chuyện và ví dụ ứng dụng</h2><div class="a">Tình huống đời thường cho từng chương</div><p>Cách dùng kiến thức trong công việc, gia đình và các mối quan hệ.</p></a><a class="card" style="--c:#555" href="tong-hop.html"><div class="n">Chương {last}</div><h2>Tổng hợp xuyên suốt</h2><div class="a">So sánh và rút ra điểm chung</div><p>Các chủ đề lặp lại giữa năm cuốn sách và cách áp dụng vào đời sống.</p></a>
 </div>"""
     (OUT / "index.html").write_text(page(SITE, body), encoding="utf-8")
 
@@ -327,11 +336,25 @@ def build():
 <p class="lead">{e(b["intro"])}</p>
 <div class="toc"><strong>Mục lục</strong><ul>{toc}</ul></div>
 {parts}
+<h2 class="part" id="vi-du">Ví dụ ứng dụng</h2>
+<p class="meta">Các tình huống dưới đây là hư cấu, chỉ để minh họa.</p>
+{story_html(STORIES[b["slug"]])}
 <h2 class="part">Điều cần nhớ</h2>
 <div class="take"><ul>{take}</ul></div>
 {pager}
 </main>"""
         (OUT / f'{b["slug"]}.html').write_text(page(f'{b["title"]} | {SITE}', body, color=b["color"], desc=b["tagline"]), encoding="utf-8")
+
+    sp = ""
+    for i, b in enumerate(BOOKS, 1):
+        sp += f'<h2 class="part" style="--c:{b["color"]}" id="{b["slug"]}">Chương {i}. <a href="{b["slug"]}.html">{e(b["title"])}</a></h2>\n{story_html(STORIES[b["slug"]])}'
+    body = f"""<main>
+<h1 class="title">Câu chuyện và ví dụ ứng dụng</h1>
+<p class="lead">Mỗi chương có hai tình huống đời thường cho thấy cách dùng kiến thức trong sách. Các nhân vật và sự việc là hư cấu, chỉ để minh họa.</p>
+{sp}
+<div class="pager"><a href="index.html">← Trang chủ</a><a href="tong-hop.html">Tổng hợp →</a></div>
+</main>"""
+    (OUT / "cau-chuyen.html").write_text(page(f"Câu chuyện và ví dụ | {SITE}", body, color="#2e7d32"), encoding="utf-8")
 
     # synthesis
     th = "".join(f'<div class="item"><h3>{e(t)}</h3><p>{e(d)}</p></div>\n' for t, d in THEMES)
