@@ -11,6 +11,7 @@ main{max-width:760px;margin:auto;padding:32px 20px 64px}
 .hero{max-width:960px;margin:auto;padding:56px 20px 8px;text-align:center}
 .hero h1{font-size:2.4rem;margin:0 0 12px}
 .hero p{color:var(--muted);max-width:620px;margin:auto}
+h2.sec{max-width:960px;margin:40px auto 0;padding:0 20px;font-size:1.3rem}
 .grid{max-width:960px;margin:32px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:20px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08)}

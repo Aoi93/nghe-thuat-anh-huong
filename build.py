@@ -213,6 +213,10 @@ BOOKS = [
  },
 ]
 
+from extra import DEFENSE
+N_INFL = len(BOOKS)
+BOOKS = BOOKS + DEFENSE
+
 THEMES = [
  ("Hiểu và quan tâm đến người đối diện", "Đắc nhân tâm, The Like Switch và Never Split the Difference đều đặt người đối diện lên trước: lắng nghe, đồng cảm, làm họ thấy mình quan trọng. Chỉ khác ở cách thực hiện: Carnegie nhấn mạnh đạo đức, Schafer nhấn mạnh tín hiệu hành vi, Voss nhấn mạnh gọi tên cảm xúc."),
  ("Cảm xúc đi trước lý trí", "Carnegie, Voss và Cialdini cùng chỉ ra rằng quyết định của con người chủ yếu bị cảm xúc và bối cảnh chi phối. Lập luận hay không đủ nếu người nghe đang phòng thủ."),
@@ -236,6 +240,7 @@ main{max-width:760px;margin:auto;padding:32px 20px 64px}
 .hero{max-width:960px;margin:auto;padding:56px 20px 8px;text-align:center}
 .hero h1{font-size:2.4rem;margin:0 0 12px}
 .hero p{color:var(--muted);max-width:620px;margin:auto}
+h2.sec{max-width:960px;margin:40px auto 0;padding:0 20px;font-size:1.3rem}
 .grid{max-width:960px;margin:32px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:20px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
@@ -284,13 +289,19 @@ def build():
     (OUT / ".nojekyll").write_text("")
 
     # index
-    cards = ""
-    for i, b in enumerate(BOOKS, 1):
-        cards += f'<a class="card" style="--c:{b["color"]}" href="{b["slug"]}.html"><div class="n">Chương {i}</div><h2>{e(b["title"])}</h2><div class="a">{e(b["author"])} · {b["year"]}</div><p>{e(b["tagline"])}</p></a>\n'
+    def card(i, b):
+        return f'<a class="card" style="--c:{b["color"]}" href="{b["slug"]}.html"><div class="n">Chương {i}</div><h2>{e(b["title"])}</h2><div class="a">{e(b["author"])} · {b["year"]}</div><p>{e(b["tagline"])}</p></a>\n'
+    c1 = "".join(card(i, b) for i, b in enumerate(BOOKS[:N_INFL], 1))
+    c2 = "".join(card(i, b) for i, b in enumerate(BOOKS[N_INFL:], N_INFL + 1))
+    last = len(BOOKS) + 1
     body = f"""<section class="hero"><h1>{SITE}</h1>
-<p>Tổng hợp năm cuốn sách kinh điển về giao tiếp, thiện cảm, đàm phán, quyền lực và thuyết phục. Mỗi cuốn là một chương, kèm bài tổng hợp so sánh ở cuối.</p></section>
-<div class="grid" id="sach">
-{cards}<a class="card" style="--c:#555" href="tong-hop.html"><div class="n">Chương 6</div><h2>Tổng hợp xuyên suốt</h2><div class="a">So sánh và rút ra điểm chung</div><p>Các chủ đề lặp lại giữa năm cuốn sách và cách áp dụng vào đời sống.</p></a>
+<p>Tổng hợp những cuốn sách kinh điển về giao tiếp, thiện cảm, đàm phán, quyền lực và thuyết phục, cùng các cuốn về thao túng tâm lý và cách phòng tránh. Mỗi cuốn là một chương, kèm bài tổng hợp ở cuối.</p></section>
+<h2 class="sec">Nghệ thuật ảnh hưởng và thuyết phục</h2>
+<div class="grid" id="sach">{c1}</div>
+<h2 class="sec">Thao túng tâm lý và cách phòng tránh</h2>
+<div class="grid">{c2}</div>
+<h2 class="sec">Tổng kết</h2>
+<div class="grid"><a class="card" style="--c:#555" href="tong-hop.html"><div class="n">Chương {last}</div><h2>Tổng hợp xuyên suốt</h2><div class="a">So sánh và rút ra điểm chung</div><p>Các chủ đề lặp lại giữa năm cuốn sách và cách áp dụng vào đời sống.</p></a>
 </div>"""
     (OUT / "index.html").write_text(page(SITE, body), encoding="utf-8")
 
@@ -325,6 +336,14 @@ def build():
     # synthesis
     th = "".join(f'<div class="item"><h3>{e(t)}</h3><p>{e(d)}</p></div>\n' for t, d in THEMES)
     cmp_rows = "".join(f'<li><a href="{b["slug"]}.html"><strong>{e(b["title"])}</strong></a>: {e(b["tagline"])}</li>' for b in BOOKS)
+    dark = [
+     ("Tạo thiện cảm quá nhanh, khen ngợi, giúp đỡ không ai nhờ", "Liên quan đến The Like Switch, Đắc nhân tâm và Pre-Suasion. Phòng tránh: Influence (tách người khỏi món giao dịch) và The Gift of Fear (cảnh giác với sự tử tế quá mức và việc giúp đỡ không ai nhờ)."),
+     ("Gắn nhãn cảm xúc và đồng cảm chiến thuật", "Voss dùng để hiểu đối phương. Kẻ thao túng dùng để dò điểm yếu. Phòng tránh: In Sheep's Clothing (nhìn vào hành vi lặp lại, không chỉ lời nói)."),
+     ("Tạo áp lực thời gian và khan hiếm", "Cialdini nêu rõ ở cả Pre-Suasion lẫn Influence. Phòng tránh: dừng lại, hạ nhiệt cảm xúc rồi mới quyết định."),
+     ("Quyền lực, nạn nhân hóa và đổ lỗi", "Greene mô tả lý thuyết, Simon mô tả hành vi thực tế. Phòng tránh: biết điểm yếu của mình và đặt ranh giới."),
+     ("Sợ hãi, nghĩa vụ, tội lỗi", "Emotional Blackmail gọi tên cơ chế FOG. Phòng tránh: tách yêu cầu khỏi cảm xúc, đồng cảm nhưng vẫn có thể từ chối."),
+    ]
+    dk = "".join(f'<div class="item"><h3>{e(t)}</h3><p>{e(d)}</p></div>\n' for t, d in dark)
     actions = [
      "Trong cuộc trò chuyện tiếp theo, hãy hỏi và lắng nghe nhiều hơn nói (Carnegie, Voss).",
      "Gọi tên cảm xúc của người đối diện trước khi bàn nội dung (Voss).",
@@ -332,21 +351,25 @@ def build():
      "Chuẩn bị bối cảnh trước khi nói thông điệp quan trọng (Cialdini).",
      "Dùng “thế nào” và “cái gì” thay cho “tại sao” khi bất đồng (Voss).",
      "Đọc Greene để nhận ra chiêu thức của người khác, và tự hỏi trước khi dùng: nó có làm ai tổn hại không?",
+     "Khi bị thúc ép quyết định ngay hoặc thấy sợ, có lỗi, mắc nợ, hãy dừng lại và hạ nhiệt trước khi trả lời (Influence, Emotional Blackmail).",
+     "Tin trực giác khi một người quá tử tế hoặc không chịu nghe chữ “Không” (The Gift of Fear).",
     ]
     ac = "".join(f"<li>{e(a)}</li>" for a in actions)
     body = f"""<main>
-<div class="meta">Chương 6</div>
+<div class="meta">Chương {len(BOOKS)+1}</div>
 <h1 class="title">Tổng hợp xuyên suốt</h1>
-<p class="lead">Năm cuốn sách đến từ các góc nhìn khác nhau nhưng cùng nói về một chủ đề: hiểu con người để tạo ảnh hưởng.</p>
-<h2 class="part">Năm cuốn sách, năm góc nhìn</h2>
+<p class="lead">Chín cuốn sách chia hai nhóm: năm cuốn dạy cách tạo ảnh hưởng, bốn cuốn dạy cách nhận ra khi bạn bị thao túng.</p>
+<h2 class="part">Chín cuốn sách, chín góc nhìn</h2>
 <ul>{cmp_rows}</ul>
 <h2 class="part">Các chủ đề chung</h2>
 {th}
 <h2 class="part">Khác biệt đáng chú ý</h2>
 <div class="item"><p>Carnegie, Schafer và Voss hướng tới quan hệ hai bên cùng có lợi. Cialdini nằm ở giữa: cung cấp công cụ trung tính, nên đạo đức phụ thuộc người dùng. Greene thiên về chiến lược cá nhân và thường coi người khác là đối thủ, vì vậy nên đọc có phê phán.</p></div>
+<h2 class="part">Mặt tối và cách phòng tránh</h2>
+{dk}
 <h2 class="part">Áp dụng ngay</h2>
 <div class="take"><ul>{ac}</ul></div>
-<div class="pager"><a href="pre-suasion.html">← Pre-Suasion</a><a href="index.html">Về trang chủ</a></div>
+<div class="pager"><a href="the-gift-of-fear.html">← The Gift of Fear</a><a href="index.html">Về trang chủ</a></div>
 </main>"""
     (OUT / "tong-hop.html").write_text(page(f"Tổng hợp | {SITE}", body, color="#555"), encoding="utf-8")
 
